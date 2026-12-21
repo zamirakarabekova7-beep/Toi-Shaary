@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toi-Shaary | Wedding Invitation</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#f7f0e7;
+ color:#725b43;
+ font-family:Georgia,serif;
+ text-align:center;
+}
+.wedding{
+ min-height:100vh;
+ padding:25px 15px 50px;
+ overflow:hidden;
+ background:radial-gradient(circle,#fffdf8,#eee0ce);
+}
+h1{font-size:clamp(28px,7vw,48px);font-weight:normal;color:#a47b42}
+.subtitle{letter-spacing:3px;font-size:12px}
+.doors{
+ height:210px;max-width:390px;margin:20px auto;
+ display:flex;perspective:900px;position:relative;
+}
+.door{
+ width:50%;height:100%;
+ background:linear-gradient(120deg,#7a5429,#d5b477,#8a622f);
+ border:5px double #f4dfad;
+ display:grid;place-items:center;
+ color:#fbe9b9;font-size:50px;
+ box-shadow:inset 0 0 20px #553819;
+}
+.left{border-radius:8px 0 0 8px;transform-origin:left;animation:openLeft 2s 2s forwards}
+.right{border-radius:0 8px 8px 0;transform-origin:right;animation:openRight 2s 2s forwards}
+@keyframes openLeft{to{transform:rotateY(-105deg)}}
+@keyframes openRight{to{transform:rotateY(105deg)}}
+.door:after{content:"❀ ✧ ❀";font-size:25px}
+.box{
+ opacity:0;transform:translateY(30px);
+ animation:showBox 1.5s 4s forwards;
+ margin:10px auto 25px;
+ width:210px;height:155px;
+ position:relative;
+}
+@keyframes showBox{to{opacity:1;transform:translateY(0)}}
+.box-body{
+ position:absolute;bottom:0;width:100%;height:115px;
+ background:linear-gradient(135deg,#668f88,#315d58,#7da79c);
+ border:4px solid #c5a15d;border-radius:8px;
+ box-shadow:0 12px 25px #806d5544;
+}
+.box-lid{
+ position:absolute;top:0;width:100%;height:48px;z-index:2;
+ background:linear-gradient(135deg,#8aafa4,#38675e);
+ border:4px double #d8b96f;border-radius:8px;
+ transform-origin:top;animation:lidOpen 1.5s 6s forwards;
+}
+@keyframes lidOpen{to{transform:rotateX(115deg) translateY(-12px)}}
+.flower{font-size:42px;color:#e9cf8e;line-height:115px}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.card{
+ background:#fffaf1;border:1px solid #c8a76d;
+ outline:4px double #e3cfaa;outline-offset:4px;
+ padding:24px 18px;width:min(100%,290px);
+ min-height:240px;box-shadow:0 12px 30px #6f573322;
+ opacity:0;transform:translateY(25px);
+ animation:cardShow 1s 8s forwards;
+}
+.card:nth-child(2){animation-delay:10s}
+@keyframes cardShow{to{opacity:1;transform:translateY(0)}}
+.card h2{color:#a47b42;font-weight:normal}
+.card p{line-height:1.8;font-size:15px}
+.heart{color:#c58d86;font-size:28px}
+button{
+ margin-top:35px;padding:13px 25px;
+ background:#a9824c;color:white;border:1px solid #e6d1a6;
+ border-radius:30px;font-family:Georgia;cursor:pointer;
+}
+footer{margin-top:35px;font-size:12px;letter-spacing:2px}
+</style>
+</head>
+<body>
+<main class="wedding">
+<p class="subtitle">♡ WITH LOVE & BLESSINGS ♡</p>
+<h1>Тойго чакыруу</h1>
+<p>Кубанычыбызга күбө болуңуздар</p>
+
+<div class="doors" id="doors">
+ <div class="door left"></div>
+ <div class="door right"></div>
+</div>
+
+<div class="box">
+ <div class="box-lid"></div>
+ <div class="box-body"><div class="flower">❀</div></div>
+</div>
+
+<div class="cards">
+ <article class="card">
+  <div class="heart">♡</div>
+  <h2>Эненин батасы</h2>
+  <p>Балам, ак жолуң ачык болсун. Үй-бүлөңөрдө сүйүү, ынтымак жана береке түбөлүк болсун.</p>
+  <p>Энеңдин ак батасы менен.</p>
+ </article>
+ <article class="card">
+  <div class="heart">✧</div>
+  <h2>Урматтуу коноктор!</h2>
+  <p>Биздин кубанычыбызды тең бөлүшүп, майрамыбызга келип жатканыңыздар үчүн чоң рахмат!</p>
+  <p>Сиздерди күтөбүз!</p>
+ </article>
+</div>
+
+<button onclick="location.reload()">Кайра көрүү ♡</button>
+<footer>WITH LOVE • TOI-SHAARY</footer>
+</main>
+</body>
+</html>
